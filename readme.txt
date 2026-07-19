@@ -1,0 +1,92 @@
+=== Lineweb Withdrawal for WooCommerce ===
+Contributors: linewebdigital
+Tags: woocommerce, withdrawal, consumer rights, ecommerce, greece
+Requires at least: 6.2
+Tested up to: 7.0
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Adds a public two-step electronic withdrawal statement and timestamped acknowledgement workflow to WooCommerce.
+
+== Description ==
+
+Lineweb Withdrawal for WooCommerce gives a store a focused electronic withdrawal workflow:
+
+* a prominent storefront link that remains available without login;
+* a public form asking only for name, order or contract reference, and acknowledgement email;
+* a separate review step and clear confirmation action;
+* a timestamped receipt shown to the consumer and sent by email;
+* a merchant record screen under WooCommerce;
+* safe WooCommerce order matching, an internal order note, and HPOS support;
+* WordPress personal-data export integration;
+* no telemetry, remote service, advertising, Pro upsell, or persistent IP/browser logging.
+
+The plugin records a consumer statement. It does not automatically cancel an order, issue a refund, decide whether a statutory withdrawal right exists, or calculate the legal deadline. These decisions depend on facts the plugin cannot reliably know, including delivery timing, information provided to the consumer, contract type, and statutory exceptions.
+
+This software assists a technical workflow. It is not legal advice and does not by itself guarantee compliance. Store owners should have their implementation, consumer information, retention period, and internal handling process reviewed for their business and jurisdiction.
+
+Source code and development documentation are available at https://github.com/drewmt/lineweb-withdrawal-for-woocommerce.
+
+Developed by Andrew Matia and Lineweb: https://www.lineweb.gr/
+
+== Installation ==
+
+1. Install and activate WooCommerce.
+2. Upload the plugin folder to `/wp-content/plugins/` or install the ZIP through Plugins > Add New.
+3. Activate Lineweb Withdrawal for WooCommerce.
+4. The plugin creates a published “Withdraw from a contract” page containing `[lineweb_withdrawal_form]` and adds the public storefront action.
+5. Submit a test statement and verify both the customer acknowledgement and merchant notification email before using the workflow on a live store.
+
+The page can be added to the site menu or footer as an additional permanent link. Do not place it behind authentication.
+
+== Frequently Asked Questions ==
+
+= Does this plugin guarantee legal compliance? =
+
+No. It implements a technical statement and acknowledgement workflow. The merchant remains responsible for legal review, consumer information, availability, email delivery, retention, and handling.
+
+= Does it automatically apply a 14-day rule? =
+
+No. The relevant start date, information duties, extensions, and exceptions cannot be safely inferred from a WooCommerce order alone. The plugin accepts and timestamps the statement for merchant review.
+
+= Does it cancel the order or issue a refund? =
+
+No. It never changes the order status, payment, stock, fulfilment, or refund automatically.
+
+= Must the consumer log in? =
+
+No. The public function remains available to guests. A valid WooCommerce order key may prefill the form, but it is not required.
+
+= What happens if an order cannot be matched? =
+
+The statement is still recorded. Failed matching is not disclosed publicly, which prevents order enumeration and avoids blocking a consumer statement.
+
+= What personal data is stored? =
+
+Name, email, order or contract reference, statement text, receipt reference, timestamps, timezone, and limited delivery/review metadata. The plugin does not persist IP addresses or browser user agents and sends no data to Lineweb.
+
+= What happens on uninstall? =
+
+Receipt records are preserved by default. A site owner who has independently decided deletion is appropriate can define `LWFW_REMOVE_DATA_ON_UNINSTALL` as `true` before uninstalling.
+
+== Screenshots ==
+
+1. Public electronic withdrawal form, available without a customer account.
+2. Separate review and confirmation step before the statement is submitted.
+3. Timestamped receipt shown after a successful statement.
+4. Merchant statement queue in WooCommerce administration.
+5. Statement detail with the matched order and review-only workflow.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release.
+* Public two-step withdrawal statement and acknowledgement workflow.
+* Merchant receipt records, safe order matching, HPOS support, privacy export, and bounded email retries.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial release.

@@ -1,0 +1,391 @@
+# Translation template for Lineweb Withdrawal for WooCommerce.
+# Copyright (C) 2026 Andrew Matia / Lineweb
+# This file is distributed under the same license as the Lineweb Withdrawal for WooCommerce package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Lineweb Withdrawal for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: info@lineweb.gr\n"
+"POT-Creation-Date: 2026-07-18 20:55+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: includes/class-lwfw-frontend.php:117 includes/class-lwfw-frontend.php:156
+msgid "Withdraw from contract here"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:135
+msgid "Withdraw from contract"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:180
+msgid "The form expired. Please refresh the page and try again."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:197
+msgid "The statement could not be prepared. Please try again."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:203
+msgid "Enter your full name."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:207
+msgid "Enter the order or contract reference."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:211
+msgid "Enter a valid email address for the acknowledgement."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:219
+msgid ""
+"Too many attempts were made for this email address. Please wait a few "
+"minutes and try again."
+msgstr ""
+
+#. translators: %s: consumer-supplied order or contract reference.
+#: includes/class-lwfw-frontend.php:228
+#, php-format
+msgid ""
+"I hereby give notice that I withdraw from the contract identified by %s."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:261 includes/class-lwfw-frontend.php:269
+msgid "The confirmation expired. Please start again."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:281
+msgid "The confirmed receipt could not be found. Please contact the store."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:304
+msgid "The statement could not be recorded. Please contact the store."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:341
+msgid "Electronic withdrawal statement"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:342
+msgid ""
+"Use this form to notify the store that you withdraw from an identified "
+"contract. You do not need an account or a reason."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:349
+msgid "Company website"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:353
+msgid "Full name"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:357 includes/class-lwfw-frontend.php:402
+#: includes/class-lwfw-frontend.php:450 includes/class-lwfw-privacy.php:71
+#: includes/class-lwfw-admin.php:226
+msgid "Order or contract reference"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:361
+msgid "Email for the acknowledgement"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:364
+msgid ""
+"The store uses these details to record, acknowledge, and handle your "
+"statement. Submission does not automatically determine legal eligibility or "
+"issue a refund."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:366
+msgid "Continue"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:385
+msgid "The confirmation expired or was already completed. Please start again."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:395
+msgid "Review your withdrawal statement"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:396
+msgid ""
+"Check the details below. Nothing is submitted until you use the separate "
+"confirmation button."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:400 includes/class-lwfw-frontend.php:448
+#: includes/class-lwfw-privacy.php:63 includes/class-lwfw-admin.php:224
+msgid "Name"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:404
+msgid "Acknowledgement email"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:406 includes/class-lwfw-frontend.php:452
+#: includes/class-lwfw-privacy.php:75 includes/class-lwfw-admin.php:227
+msgid "Statement"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:413
+msgid "Confirm withdrawal"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:414
+msgid "Go back"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:433
+msgid "This receipt link is invalid."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:439
+msgid "Withdrawal statement received"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:442
+msgid "Your receipt"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:443
+msgid ""
+"Keep this receipt reference and the acknowledgement email for your records."
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:446 includes/class-lwfw-privacy.php:59
+#: includes/class-lwfw-admin.php:223
+msgid "Receipt reference"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:454 includes/class-lwfw-privacy.php:79
+#: includes/class-lwfw-admin.php:140 includes/class-lwfw-admin.php:228
+msgid "Submitted"
+msgstr ""
+
+#: includes/class-lwfw-frontend.php:457
+msgid ""
+"The merchant will separately assess and handle the statement. This receipt "
+"does not itself confirm refund eligibility or cancellation."
+msgstr ""
+
+#. translators: 1: receipt reference, 2: local submission date/time, 3: timezone.
+#: includes/class-lwfw-frontend.php:529
+#, php-format
+msgid ""
+"Electronic withdrawal statement received. Receipt: %1$s. Submitted: %2$s "
+"(%3$s). No order status or refund was changed automatically."
+msgstr ""
+
+#: includes/class-lwfw-privacy.php:33 includes/class-lwfw-privacy.php:55
+#: includes/class-lwfw-admin.php:53 includes/class-lwfw-admin.php:130
+#: includes/class-lwfw-admin.php:135
+msgid "Withdrawal statements"
+msgstr ""
+
+#: includes/class-lwfw-privacy.php:67 includes/class-lwfw-admin.php:225
+msgid "Email"
+msgstr ""
+
+#: includes/class-lwfw-privacy.php:103
+msgid ""
+"When a consumer submits an electronic withdrawal statement, the site stores "
+"their name, email address, order or contract reference, statement, receipt "
+"reference, and submission date, time, and timezone. This information is used "
+"to acknowledge and handle the statement and may need to be retained for "
+"consumer-law, accounting, or dispute purposes."
+msgstr ""
+
+#: includes/class-lwfw-privacy.php:105
+msgid ""
+"The plugin does not store the consumer IP address or browser user agent and "
+"does not send data to Lineweb or another remote service. Store "
+"administrators must define and document an appropriate retention period and "
+"assess erasure requests against applicable legal obligations."
+msgstr ""
+
+#: includes/class-lwfw-privacy.php:109
+msgid "Lineweb Withdrawal for WooCommerce"
+msgstr ""
+
+#: includes/class-lwfw-activator.php:46
+msgid "Withdraw from a contract"
+msgstr ""
+
+#: includes/class-lwfw-database.php:150
+msgid ""
+"The withdrawal statement could not be recorded. Please try again or contact "
+"the store."
+msgstr ""
+
+#: includes/class-lwfw-plugin.php:65
+msgid ""
+"Lineweb Withdrawal for WooCommerce requires WooCommerce to be installed and "
+"active."
+msgstr ""
+
+#: includes/class-lwfw-plugin.php:81
+msgid "View statements"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:54
+msgid "Withdrawals"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:68
+msgid "You are not allowed to view withdrawal statements."
+msgstr ""
+
+#: includes/class-lwfw-admin.php:89
+msgid "You are not allowed to update withdrawal statements."
+msgstr ""
+
+#: includes/class-lwfw-admin.php:96
+msgid "The request could not be verified."
+msgstr ""
+
+#: includes/class-lwfw-admin.php:131
+msgid ""
+"These are timestamped consumer statements. Review each one using your own "
+"legal and operational process; the plugin does not decide eligibility or "
+"change orders automatically."
+msgstr ""
+
+#: includes/class-lwfw-admin.php:141
+msgid "Receipt"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:142
+msgid "Consumer"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:143
+msgid "Order / contract"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:144
+msgid "Email receipt"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:145
+msgid "Review"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:150
+msgid "No withdrawal statements have been received."
+msgstr ""
+
+#: includes/class-lwfw-admin.php:206
+msgid "All withdrawal statements"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:208
+msgid "Withdrawal statement not found"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:213
+msgid "Withdrawal statement"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:218
+msgid "The statement was marked as reviewed. No order or refund was changed."
+msgstr ""
+
+#: includes/class-lwfw-admin.php:229
+msgid "Email acknowledgement"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:230
+msgid "Review status"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:241
+msgid "Mark as reviewed"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:245
+msgid ""
+"Marking a record as reviewed is an internal workflow aid, not an approval, "
+"rejection, cancellation, or refund."
+msgstr ""
+
+#: includes/class-lwfw-admin.php:284
+msgid "View matched WooCommerce order"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:296
+msgid "Pending"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:297
+msgid "Sending"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:298
+msgid "Sent"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:299
+msgid "Delivery retry pending"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:313
+msgid "Reviewed"
+msgstr ""
+
+#: includes/class-lwfw-admin.php:314
+msgid "Received"
+msgstr ""
+
+#. translators: %s: withdrawal receipt reference.
+#: includes/class-lwfw-mailer.php:39
+#, php-format
+msgid "Withdrawal statement received - %s"
+msgstr ""
+
+#. translators: %s: withdrawal receipt reference.
+#: includes/class-lwfw-mailer.php:74
+#, php-format
+msgid "New withdrawal statement - %s"
+msgstr ""
+
+#. translators: 1: consumer name, 2: order reference, 3: submission date/time, 4: administration URL.
+#: includes/class-lwfw-mailer.php:86
+#, php-format
+msgid ""
+"A consumer submitted an electronic withdrawal statement.\n"
+"\n"
+"Name: %1$s\n"
+"Order or contract reference: %2$s\n"
+"Submitted: %3$s\n"
+"\n"
+"Review the record: %4$s"
+msgstr ""
+
+#. translators: 1: name, 2: order reference, 3: statement, 4: date/time, 5: timezone, 6: receipt reference, 7: site name.
+#: includes/class-lwfw-mailer.php:130
+#, php-format
+msgid ""
+"We acknowledge receipt of your electronic withdrawal statement.\n"
+"\n"
+"Name: %1$s\n"
+"Order or contract reference: %2$s\n"
+"Statement: %3$s\n"
+"Submitted: %4$s\n"
+"Timezone: %5$s\n"
+"Receipt reference: %6$s\n"
+"\n"
+"Please keep this message for your records. Submission records the statement; "
+"the merchant will separately assess its legal and operational handling.\n"
+"\n"
+"%7$s"
+msgstr ""

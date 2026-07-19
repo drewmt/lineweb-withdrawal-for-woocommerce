@@ -1,0 +1,22 @@
+{
+  "name": "lineweb/lineweb-withdrawal-for-woocommerce",
+  "description": "Development tools for Lineweb Withdrawal for WooCommerce.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "squizlabs/php_codesniffer": "^3.13",
+    "wp-coding-standards/wpcs": "^3.2"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "find . -path ./vendor -prune -o -path ./.release -prune -o -name '*.php' -exec php -l {} \\;",
+    "standards": "phpcs --standard=phpcs.xml.dist"
+  }
+}

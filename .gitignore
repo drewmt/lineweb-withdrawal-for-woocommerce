@@ -1,0 +1,6 @@
+/vendor/
+/.release/
+/.playwright-cli/
+/output/
+/.phpcs-cache
+/.DS_Store
