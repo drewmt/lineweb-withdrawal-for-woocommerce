@@ -2,6 +2,44 @@
 
 A focused, privacy-minimal WooCommerce workflow for receiving electronic contract-withdrawal statements and acknowledging them with a timestamped receipt.
 
+## Product preview
+
+<table>
+  <tr>
+    <td width="33.33%">
+      <img src=".github/assets/readme/withdrawal-form.jpg" alt="Greek electronic contract-withdrawal form" />
+    </td>
+    <td width="33.33%">
+      <img src=".github/assets/readme/review-confirmation.jpg" alt="Withdrawal statement review and confirmation step" />
+    </td>
+    <td width="33.33%">
+      <img src=".github/assets/readme/receipt.jpg" alt="Timestamped withdrawal receipt" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Guest-accessible withdrawal form</sub></td>
+    <td align="center"><sub>Distinct review and confirmation step</sub></td>
+    <td align="center"><sub>Signed, timestamped receipt</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src=".github/assets/readme/admin-queue.jpg" alt="WooCommerce withdrawal statement queue" />
+    </td>
+    <td width="50%">
+      <img src=".github/assets/readme/admin-detail.jpg" alt="WooCommerce withdrawal statement details" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Merchant queue inside WooCommerce</sub></td>
+    <td align="center"><sub>Matched-order details and review-only action</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots use an isolated Greek WooCommerce demo and entirely synthetic consumer, order, and receipt data.</sub>
+
 ## What it does
 
 - Keeps a prominent public action available without login.
