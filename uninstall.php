@@ -16,8 +16,8 @@ if ( ! defined( 'LWFW_REMOVE_DATA_ON_UNINSTALL' ) || true !== LWFW_REMOVE_DATA_O
 
 global $wpdb;
 
-$table_name = $wpdb->prefix . 'lwfw_withdrawals';
+$lwfw_table_name = $wpdb->prefix . 'lwfw_withdrawals';
 
-$wpdb->query( "DROP TABLE IF EXISTS {$table_name}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Explicit destructive opt-in during uninstall.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $lwfw_table_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Explicit destructive opt-in during uninstall; WordPress 6.2+ identifier placeholder.
 delete_option( 'lwfw_schema_version' );
 delete_option( 'lwfw_withdrawal_page_id' );

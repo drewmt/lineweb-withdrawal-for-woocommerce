@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the Lineweb Withdrawal for WooCommerce package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Lineweb Withdrawal for WooCommerce 1.0.0\n"
+"Project-Id-Version: Lineweb Withdrawal for WooCommerce 1.0.1\n"
 "Report-Msgid-Bugs-To: info@lineweb.gr\n"
 "POT-Creation-Date: 2026-07-18 20:55+0300\n"
 "PO-Revision-Date: 2026-07-18 20:00+0300\n"

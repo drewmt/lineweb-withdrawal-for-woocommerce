@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, consumer rights, ecommerce, greece
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,12 +81,19 @@ Receipt records are preserved by default. A site owner who has independently dec
 
 == Changelog ==
 
+= 1.0.1 =
+* Hardened the explicitly enabled uninstall cleanup with WordPress's identifier placeholder.
+* Validated clean activation and public form rendering with WooCommerce 11.0.1.
+
 = 1.0.0 =
 * Initial release.
 * Public two-step withdrawal statement and acknowledgement workflow.
 * Merchant receipt records, safe order matching, HPOS support, privacy export, and bounded email retries.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Recommended maintenance release for the optional destructive uninstall path.
 
 = 1.0.0 =
 Initial release.

@@ -59,7 +59,7 @@ It does not decide legal eligibility, enforce a calculated deadline, cancel orde
 - WooCommerce 8.2 or newer
 - PHP 7.4 or newer
 
-The first release is tested with WordPress through 7.0 and WooCommerce through 10.9. WooCommerce 11.0 beta compatibility is tracked separately until the stable release is available.
+The current release is tested with WordPress through 7.0 and WooCommerce through 11.0.
 
 ## Installation
 
