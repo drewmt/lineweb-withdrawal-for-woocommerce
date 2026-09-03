@@ -2,7 +2,7 @@
 Contributors: linewebdigital
 Tags: woocommerce, withdrawal, consumer rights, ecommerce, greece
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.2
 License: GPLv2 or later
@@ -93,6 +93,7 @@ Receipt records are preserved by default. A site owner who has independently dec
 * Standardized the public shortcode as `[lwfw_withdrawal_form]` and safely upgraded the managed withdrawal page.
 * Switched the installable package to WordPress.org language packs, keeping translation sources in the development repository.
 * Added release file checks and WordPress runtime regression tests.
+* Verified compatibility with WordPress 7.1.
 
 = 1.0.1 =
 * Hardened the explicitly enabled uninstall cleanup with WordPress's identifier placeholder.

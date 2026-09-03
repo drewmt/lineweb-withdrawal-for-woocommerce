@@ -7,7 +7,7 @@ cd "$root"
 mkdir -p .release/test-results
 
 npx --yes @wp-playground/cli@3.1.45 run-blueprint \
-	--wp=7.0.2 \
+	--wp=7.1 \
 	--mount=./.release/lineweb-withdrawal-for-woocommerce:/wordpress/wp-content/plugins/lineweb-withdrawal-for-woocommerce \
 	--mount=./tests:/lwfw-tests \
 	--mount=./languages:/lwfw-locales \

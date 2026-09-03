@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 - Upgraded the plugin-managed page while preserving merchant content, escaped examples and publication status. Manually embedded legacy shortcodes elsewhere require replacement when upgrading.
 - Excluded translation files from the installable ZIP in favor of WordPress.org language packs; translation sources remain available in the repository.
 - Added staged-package checks and WordPress runtime regression coverage for clean activation and upgrades.
+- Verified compatibility with WordPress 7.1.
 
 ## 1.0.1 - 2026-08-16
 

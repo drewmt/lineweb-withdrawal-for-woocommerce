@@ -2,7 +2,7 @@
 
 ## Automated release regressions
 
-Run `./tools/test-runtime.sh` from the repository root. It builds the exact staged package and starts a disposable WordPress 7.0.2 site using Playground CLI 3.1.45, PHP 8.3 and stable WooCommerce. No existing database or production site is used.
+Run `./tools/test-runtime.sh` from the repository root. It builds the exact staged package and starts a disposable WordPress 7.1 site using Playground CLI 3.1.45, PHP 8.3 and stable WooCommerce. No existing database or production site is used.
 
 The tests cover the canonical shortcode, clean activation, public form rendering, managed-page upgrades, escaped examples, editor markup and backslashes, draft preservation, unrelated pages, reactivation, missing targets, idempotency, failed-write retries and a fresh WordPress request completing the migration. Separate requests exercise nonce rejection, preparation, confirmation, signed receipts, duplicate protection and an unchanged order status. Mail is intercepted at `pre_wp_mail`; no messages are delivered. English fallback and the Greek catalogue loaded from WordPress's language-pack directory are checked. Runtime versions and results are written under `.release/test-results/`. The same suite runs in GitHub Actions.
 

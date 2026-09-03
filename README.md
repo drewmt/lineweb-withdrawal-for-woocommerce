@@ -59,7 +59,7 @@ It does not decide legal eligibility, enforce a calculated deadline, cancel orde
 - WooCommerce 8.2 or newer
 - PHP 7.4 or newer
 
-The current release is tested with WordPress through 7.0 and WooCommerce through 11.0.
+The current release is tested with WordPress through 7.1 and WooCommerce through 11.0.
 
 ## Installation
 
