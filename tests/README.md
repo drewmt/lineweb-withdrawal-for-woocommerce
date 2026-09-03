@@ -8,6 +8,8 @@ The tests cover the canonical shortcode, clean activation, public form rendering
 
 `tools/check-release.php` checks the staged file allowlist and public class/shortcode prefixes during every release build. Translation sources, tests and all development tools are excluded from the installable ZIP.
 
+The locale check sets `WPLANG` in the disposable site's configuration and supplies the plugin's existing Greek catalogue in WordPress's language-pack directory. It tests real WordPress translation loading without downloading unrelated core, theme or plugin translations, whose availability is outside this plugin's control.
+
 ## Manual workflow checks
 
 The Playground blueprint starts a disposable WordPress site, installs the current stable WooCommerce release, enables HPOS, creates one synthetic order, mounts this plugin, selects Greek, activates both plugins, and opens the public withdrawal page.

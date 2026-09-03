@@ -45,8 +45,8 @@
       "code": "<?php require '/wordpress/wp-load.php'; wp_mkdir_p(WP_LANG_DIR . '/plugins'); copy('/lwfw-locales/lineweb-withdrawal-for-woocommerce-el.mo', WP_LANG_DIR . '/plugins/lineweb-withdrawal-for-woocommerce-el.mo');"
     },
     {
-      "step": "setSiteLanguage",
-      "language": "el"
+      "step": "defineWpConfigConsts",
+      "consts": { "WPLANG": "el" }
     },
     {
       "step": "runPHP",
