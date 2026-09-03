@@ -1,0 +1,64 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "preferredVersions": { "php": "8.3", "wp": "7.0.2" },
+  "constants": { "WP_DEBUG": true, "WP_DEBUG_DISPLAY": true },
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "lineweb-withdrawal-for-woocommerce/lineweb-withdrawal-for-woocommerce.php"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require '/lwfw-tests/runtime.php';"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $id = (int) get_option('lwfw_withdrawal_page_id'); if ('[lwfw_withdrawal_form]' !== get_post_field('post_content', $id) || '1' !== get_option('lwfw_shortcode_version')) { throw new RuntimeException('The normal WordPress request must retry and complete the shortcode upgrade.'); } file_put_contents('/lwfw-test-results/automatic-upgrade.txt', 'Automatic upgrade on a fresh WordPress request passed.');"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $lwfw_phase = 'invalid'; require '/lwfw-tests/workflow.php';"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $lwfw_phase = 'prepare'; require '/lwfw-tests/workflow.php';"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $lwfw_phase = 'confirm'; require '/lwfw-tests/workflow.php';"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $lwfw_phase = 'duplicate'; require '/lwfw-tests/workflow.php';"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $lwfw_phase = 'receipt-security'; require '/lwfw-tests/workflow.php';"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; wp_mkdir_p(WP_LANG_DIR . '/plugins'); copy('/lwfw-locales/lineweb-withdrawal-for-woocommerce-el.mo', WP_LANG_DIR . '/plugins/lineweb-withdrawal-for-woocommerce-el.mo');"
+    },
+    {
+      "step": "setSiteLanguage",
+      "language": "el"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; $html = do_shortcode('[lwfw_withdrawal_form]'); if (false === strpos($html, 'Ονοματεπώνυμο')) { throw new RuntimeException('Greek language-pack load failed: ' . wp_json_encode(array('locale' => get_locale(), 'determined' => determine_locale(), 'exists' => file_exists(WP_LANG_DIR . '/plugins/lineweb-withdrawal-for-woocommerce-el.mo'), 'label' => __('Full name', 'lineweb-withdrawal-for-woocommerce')))); } file_put_contents('/lwfw-test-results/translation.txt', 'Greek language-pack directory loading passed.');"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/plugin.php'; $plugin = 'lineweb-withdrawal-for-woocommerce/lineweb-withdrawal-for-woocommerce.php'; deactivate_plugins($plugin); uninstall_plugin($plugin); if (is_plugin_active($plugin) || 1 !== LWFW_Database::count() || ! get_option('lwfw_withdrawal_page_id')) { throw new RuntimeException('Default uninstall must preserve receipt records and page settings.'); } file_put_contents('/lwfw-test-results/uninstall-preserve.txt', 'Deactivation and data-preserving uninstall passed.');"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php define('LWFW_REMOVE_DATA_ON_UNINSTALL', true); require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/plugin.php'; uninstall_plugin('lineweb-withdrawal-for-woocommerce/lineweb-withdrawal-for-woocommerce.php'); $table = $wpdb->prefix . 'lwfw_withdrawals'; if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table))) || get_option('lwfw_schema_version') || get_option('lwfw_withdrawal_page_id') || get_option('lwfw_shortcode_version')) { throw new RuntimeException('Explicit uninstall must remove only the plugin table and settings.'); } file_put_contents('/lwfw-test-results/uninstall-opt-in.txt', 'Explicit opt-in uninstall passed in the disposable test database.');"
+    }
+  ]
+}

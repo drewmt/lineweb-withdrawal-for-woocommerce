@@ -21,3 +21,4 @@ $lwfw_table_name = $wpdb->prefix . 'lwfw_withdrawals';
 $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $lwfw_table_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Explicit destructive opt-in during uninstall; WordPress 6.2+ identifier placeholder.
 delete_option( 'lwfw_schema_version' );
 delete_option( 'lwfw_withdrawal_page_id' );
+delete_option( 'lwfw_shortcode_version' );

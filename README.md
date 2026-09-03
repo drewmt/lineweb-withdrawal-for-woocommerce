@@ -69,7 +69,13 @@ The current release is tested with WordPress through 7.0 and WooCommerce through
 4. Confirm that the generated withdrawal page is published and publicly accessible.
 5. Run a real email-delivery test before production use.
 
-Activation creates a page containing `[lineweb_withdrawal_form]`. The fixed storefront action and optional order/email shortcuts point to this page.
+Activation creates a page containing `[lwfw_withdrawal_form]`. The fixed storefront action and optional order/email shortcuts point to this page.
+
+When upgrading from 1.0.0 or 1.0.1, the plugin updates its managed page automatically. If you added `[lineweb_withdrawal_form]` manually to other pages, widgets or templates, replace it with `[lwfw_withdrawal_form]` when upgrading. Other content is not rewritten.
+
+## Translations
+
+The installable ZIP uses WordPress.org language packs and does not bundle translation files. The Greek catalogue and translation template remain in `languages/` as contribution sources for [translate.wordpress.org](https://translate.wordpress.org/). A language pack becomes available after the translation is approved there; the screenshots show the Greek catalogue in a demo installation.
 
 ## Privacy and security
 
@@ -92,7 +98,7 @@ composer standards
 ./tools/build-release.sh
 ```
 
-The release script creates a clean ZIP without development dependencies, tests, Git metadata, or private workspace notes.
+The release script checks the staged file list and public prefixes before creating a clean ZIP without development dependencies, translations, tests, Git metadata, or private workspace notes. See [tests/README.md](tests/README.md) for disposable WordPress regression tests.
 
 ## Licence and authorship
 

@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, consumer rights, ecommerce, greece
 Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,12 +36,20 @@ Developed by Andrew Matia and Lineweb: https://www.lineweb.gr/
 1. Install and activate WooCommerce.
 2. Upload the plugin folder to `/wp-content/plugins/` or install the ZIP through Plugins > Add New.
 3. Activate Lineweb Withdrawal for WooCommerce.
-4. The plugin creates a published “Withdraw from a contract” page containing `[lineweb_withdrawal_form]` and adds the public storefront action.
+4. The plugin creates a published “Withdraw from a contract” page containing `[lwfw_withdrawal_form]` and adds the public storefront action.
 5. Submit a test statement and verify both the customer acknowledgement and merchant notification email before using the workflow on a live store.
 
 The page can be added to the site menu or footer as an additional permanent link. Do not place it behind authentication.
 
 == Frequently Asked Questions ==
+
+= How are translations provided? =
+
+The plugin is translation-ready and uses language packs distributed through WordPress.org. Translations become available once approved on translate.wordpress.org. Translation files are not bundled in the installable ZIP.
+
+= What changes when upgrading from 1.0.0 or 1.0.1? =
+
+The plugin automatically updates the shortcode on its managed withdrawal page, preserving the rest of its content and publication status. If you manually placed `[lineweb_withdrawal_form]` in other pages, widgets or templates, replace it with `[lwfw_withdrawal_form]` when upgrading. Other content is not rewritten.
 
 = Does this plugin guarantee legal compliance? =
 
@@ -81,6 +89,11 @@ Receipt records are preserved by default. A site owner who has independently dec
 
 == Changelog ==
 
+= 1.0.2 =
+* Standardized the public shortcode as `[lwfw_withdrawal_form]` and safely upgraded the managed withdrawal page.
+* Switched the installable package to WordPress.org language packs, keeping translation sources in the development repository.
+* Added release file checks and WordPress runtime regression tests.
+
 = 1.0.1 =
 * Hardened the explicitly enabled uninstall cleanup with WordPress's identifier placeholder.
 * Validated clean activation and public form rendering with WooCommerce 11.0.1.
@@ -91,6 +104,9 @@ Receipt records are preserved by default. A site owner who has independently dec
 * Merchant receipt records, safe order matching, HPOS support, privacy export, and bounded email retries.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+The managed withdrawal page is upgraded automatically. Replace any manually embedded `[lineweb_withdrawal_form]` shortcodes elsewhere with `[lwfw_withdrawal_form]`. Translations are now provided through WordPress.org language packs.
 
 = 1.0.1 =
 Recommended maintenance release for the optional destructive uninstall path.

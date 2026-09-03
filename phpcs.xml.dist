@@ -13,6 +13,13 @@
 
 	<rule ref="WordPress"/>
 	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="lwfw"/>
+			</property>
+		</properties>
+	</rule>
 	<rule ref="PHPCompatibilityWP">
 		<exclude name="PHPCompatibility.FunctionUse.NewFunctionParameters.str_contains_separatorFound"/>
 	</rule>

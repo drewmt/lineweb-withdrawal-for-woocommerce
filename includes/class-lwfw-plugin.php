@@ -32,6 +32,7 @@ final class LWFW_Plugin {
 		LWFW_Admin::register();
 		LWFW_Privacy::register();
 
+		add_action( 'init', array( 'LWFW_Activator', 'maybe_upgrade_shortcode' ), 5 );
 		add_action( 'lwfw_retry_acknowledgement', array( 'LWFW_Mailer', 'retry_acknowledgement' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( LWFW_FILE ), array( __CLASS__, 'action_links' ) );
 	}

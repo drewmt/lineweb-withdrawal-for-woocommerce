@@ -35,7 +35,7 @@ final class LWFW_Frontend {
 		add_action( 'init', array( __CLASS__, 'handle_request' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_styles' ) );
 		add_action( 'wp_footer', array( __CLASS__, 'render_persistent_action' ) );
-		add_shortcode( 'lineweb_withdrawal_form', array( __CLASS__, 'render_shortcode' ) );
+		add_shortcode( 'lwfw_withdrawal_form', array( __CLASS__, 'render_shortcode' ) );
 		add_filter( 'woocommerce_my_account_my_orders_actions', array( __CLASS__, 'add_order_action' ), 20, 2 );
 		add_action( 'woocommerce_email_after_order_table', array( __CLASS__, 'render_email_link' ), 30, 4 );
 	}

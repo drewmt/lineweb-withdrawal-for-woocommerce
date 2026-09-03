@@ -6,6 +6,7 @@
 /tests
 /tools
 /vendor
+/languages
 /.distignore
 /.gitignore
 /.phpcs-cache
