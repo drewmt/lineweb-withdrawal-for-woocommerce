@@ -3,12 +3,12 @@
  * Plugin Name:       Lineweb Withdrawal for WooCommerce
  * Plugin URI:        https://github.com/drewmt/lineweb-withdrawal-for-woocommerce
  * Description:       Adds a public two-step electronic withdrawal statement and receipt workflow for WooCommerce stores.
- * Version:           1.0.2
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.2
- * WC tested up to:   11.0
+ * WC tested up to:   11.1
  * Author:            Andrew Matia - Lineweb
  * Author URI:        https://www.lineweb.gr/
  * License:           GPL-2.0-or-later
@@ -20,12 +20,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LWFW_VERSION', '1.0.2' );
+define( 'LWFW_VERSION', '1.1.0' );
 define( 'LWFW_FILE', __FILE__ );
 define( 'LWFW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LWFW_URL', plugin_dir_url( __FILE__ ) );
 
 require_once LWFW_PATH . 'includes/class-lwfw-database.php';
+require_once LWFW_PATH . 'includes/class-lwfw-filters.php';
+require_once LWFW_PATH . 'includes/class-lwfw-export.php';
 require_once LWFW_PATH . 'includes/class-lwfw-activator.php';
 require_once LWFW_PATH . 'includes/class-lwfw-order-matcher.php';
 require_once LWFW_PATH . 'includes/class-lwfw-mailer.php';

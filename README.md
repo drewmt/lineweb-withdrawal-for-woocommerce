@@ -23,22 +23,26 @@ A focused, privacy-minimal WooCommerce workflow for receiving electronic contrac
   </tr>
 </table>
 
+### Merchant workspace
+
+![Search, date and workflow filters with a matching CSV export in WooCommerce](.github/assets/readme/withdrawal-filters-desktop.png)
+
 <table>
   <tr>
-    <td width="50%">
-      <img src=".github/assets/readme/admin-queue.jpg" alt="WooCommerce withdrawal statement queue" />
+    <td width="40%" align="center">
+      <img src=".github/assets/readme/withdrawal-filters-mobile.png" width="300" alt="Mobile withdrawal search and CSV export controls" />
     </td>
-    <td width="50%">
+    <td width="60%">
       <img src=".github/assets/readme/admin-detail.jpg" alt="WooCommerce withdrawal statement details" />
     </td>
   </tr>
   <tr>
-    <td align="center"><sub>Merchant queue inside WooCommerce</sub></td>
+    <td align="center"><sub>Search and export from your phone</sub></td>
     <td align="center"><sub>Matched-order details and review-only action</sub></td>
   </tr>
 </table>
 
-<sub>Screenshots use an isolated Greek WooCommerce demo and entirely synthetic consumer, order, and receipt data.</sub>
+<sub>Screenshots use isolated English and Greek WooCommerce demos with entirely synthetic consumer, order and receipt data.</sub>
 
 ## What it does
 
@@ -50,6 +54,8 @@ A focused, privacy-minimal WooCommerce workflow for receiving electronic contrac
 - Associates an order only when both its reference and billing email match.
 - Supports WooCommerce High-Performance Order Storage (HPOS).
 - Exports matching records through WordPress privacy tools.
+- Searches merchant records by order, email or receipt reference, with date and workflow-status filters.
+- Exports the filtered merchant view as CSV without changing receipts or WooCommerce orders.
 
 It does not decide legal eligibility, enforce a calculated deadline, cancel orders, or issue refunds. The software assists implementation and is not legal advice or a compliance guarantee.
 
@@ -59,7 +65,7 @@ It does not decide legal eligibility, enforce a calculated deadline, cancel orde
 - WooCommerce 8.2 or newer
 - PHP 7.4 or newer
 
-The current release is tested with WordPress through 7.1 and WooCommerce through 11.0.
+The current release is tested with WordPress through 7.1 and WooCommerce through 11.1.
 
 ## Installation
 
@@ -76,6 +82,16 @@ When upgrading from 1.0.0 or 1.0.1, the plugin updates its managed page automati
 ## Translations
 
 The installable ZIP uses WordPress.org language packs and does not bundle translation files. The Greek catalogue and translation template remain in `languages/` as contribution sources for [translate.wordpress.org](https://translate.wordpress.org/). A language pack becomes available after the translation is approved there; the screenshots show the Greek catalogue in a demo installation.
+
+## Merchant search and export
+
+Open **WooCommerce > Withdrawals**. Search by an order/contract reference, receipt reference or email, combine it with review/email status and date filters, then select **Apply filters**. Dates include the entire local date recorded on each receipt, even if the store timezone changes later.
+
+**Export matching CSV** downloads all matching pages, up to 10,000 statements per export. Narrow the date range for larger archives. Export requires the `manage_woocommerce` capability and a valid request nonce. It contains consumer names, emails, references, timestamps and workflow statuses, but no signed receipt links or full statement text. Keep downloaded files private and apply your store's retention policy.
+
+CSV uses UTF-8 and escapes commas, quotes and line breaks. Formula-like values receive a text prefix; do not enable formulas or assume edited/re-saved files retain the same protection in every spreadsheet application. Export excludes records inserted after it starts; workflow statuses may reflect updates made while it is being generated. It is a management extract, not a transactional audit snapshot or an import format.
+
+An email status of `sent` means the mailer accepted the message, not that the consumer's inbox received it. No export or filter action sends mail, determines eligibility, changes an order or issues a refund.
 
 ## Privacy and security
 

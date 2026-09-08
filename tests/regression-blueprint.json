@@ -14,6 +14,14 @@
     },
     {
       "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require '/lwfw-tests/admin-records.php';"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; require '/lwfw-tests/export-limit.php';"
+    },
+    {
+      "step": "runPHP",
       "code": "<?php require '/wordpress/wp-load.php'; require '/lwfw-tests/runtime.php';"
     },
     {

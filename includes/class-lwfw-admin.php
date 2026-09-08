@@ -21,6 +21,7 @@ final class LWFW_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ), 60 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_styles' ) );
 		add_action( 'admin_post_lwfw_mark_reviewed', array( __CLASS__, 'mark_reviewed' ) );
+		add_action( 'admin_post_lwfw_export_records', array( 'LWFW_Export', 'download' ) );
 	}
 
 	/**
@@ -117,11 +118,14 @@ final class LWFW_Admin {
 	 * @return void
 	 */
 	private static function render_list() {
-		$page     = isset( $_GET['paged'] ) ? max( 1, absint( wp_unslash( $_GET['paged'] ) ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pagination.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Capability-protected read-only search; CSV export separately verifies its POST nonce.
+		$filters  = LWFW_Filters::parse( wp_unslash( $_GET ) );
+		$page     = isset( $_GET['paged'] ) && is_scalar( $_GET['paged'] ) ? max( 1, absint( wp_unslash( $_GET['paged'] ) ) ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only pagination.
 		$per_page = 20;
-		$records  = LWFW_Database::get_page( $page, $per_page );
-		$total    = LWFW_Database::count();
+		$total    = is_wp_error( $filters ) ? 0 : LWFW_Database::count( $filters );
 		$pages    = max( 1, (int) ceil( $total / $per_page ) );
+		$page     = min( $page, $pages );
+		$records  = is_wp_error( $filters ) ? array() : LWFW_Database::get_page( $page, $per_page, $filters );
 		?>
 		<div class="wrap lwfw-admin">
 			<header class="lwfw-admin__header">
@@ -131,6 +135,11 @@ final class LWFW_Admin {
 					<p class="lwfw-admin__intro"><?php esc_html_e( 'These are timestamped consumer statements. Review each one using your own legal and operational process; the plugin does not decide eligibility or change orders automatically.', 'lineweb-withdrawal-for-woocommerce' ); ?></p>
 				</div>
 			</header>
+			<?php if ( is_wp_error( $filters ) ) : ?>
+				<div class="notice notice-error"><p><?php echo esc_html( $filters->get_error_message() ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=lwfw-withdrawals' ) ); ?>"><?php esc_html_e( 'Reset filters', 'lineweb-withdrawal-for-woocommerce' ); ?></a></p></div>
+			<?php else : ?>
+				<?php self::render_filters( $filters, $total ); ?>
+			<?php endif; ?>
 			<section class="lwfw-admin__panel" aria-labelledby="lwfw-statements-table-heading">
 				<h2 id="lwfw-statements-table-heading" class="screen-reader-text"><?php esc_html_e( 'Withdrawal statements', 'lineweb-withdrawal-for-woocommerce' ); ?></h2>
 				<div class="lwfw-admin__table-scroll">
@@ -147,7 +156,7 @@ final class LWFW_Admin {
 				</thead>
 				<tbody>
 					<?php if ( ! $records ) : ?>
-						<tr><td class="lwfw-admin__empty" colspan="6"><?php esc_html_e( 'No withdrawal statements have been received.', 'lineweb-withdrawal-for-woocommerce' ); ?></td></tr>
+							<tr><td class="lwfw-admin__empty" colspan="6"><?php esc_html_e( 'No withdrawal statements match this view.', 'lineweb-withdrawal-for-woocommerce' ); ?></td></tr>
 					<?php else : ?>
 						<?php foreach ( $records as $record ) : ?>
 							<?php
@@ -178,7 +187,7 @@ final class LWFW_Admin {
 					echo wp_kses_post(
 						paginate_links(
 							array(
-								'base'    => add_query_arg( 'paged', '%#%' ),
+								'base'    => add_query_arg( 'paged', '%#%', add_query_arg( $filters, admin_url( 'admin.php?page=lwfw-withdrawals' ) ) ),
 								'current' => $page,
 								'total'   => $pages,
 							)
@@ -189,6 +198,84 @@ final class LWFW_Admin {
 			<?php endif; ?>
 			</section>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Render the shared filter toolbar and a separate nonce-protected export form.
+	 *
+	 * @param array $filters Validated filters.
+	 * @param int   $total   Matching record count.
+	 * @return void
+	 */
+	private static function render_filters( array $filters, $total ) {
+		$statuses = array(
+			'review_status' => array(
+				''         => __( 'All review statuses', 'lineweb-withdrawal-for-woocommerce' ),
+				'received' => __( 'Awaiting review', 'lineweb-withdrawal-for-woocommerce' ),
+				'reviewed' => __( 'Reviewed', 'lineweb-withdrawal-for-woocommerce' ),
+			),
+			'email_status'  => array(
+				''        => __( 'All email statuses', 'lineweb-withdrawal-for-woocommerce' ),
+				'pending' => __( 'Pending', 'lineweb-withdrawal-for-woocommerce' ),
+				'sending' => __( 'Sending', 'lineweb-withdrawal-for-woocommerce' ),
+				'sent'    => __( 'Accepted by mailer', 'lineweb-withdrawal-for-woocommerce' ),
+				'failed'  => __( 'Failed', 'lineweb-withdrawal-for-woocommerce' ),
+			),
+		);
+		?>
+		<section class="lwfw-admin__filters" aria-label="<?php esc_attr_e( 'Filter withdrawal statements', 'lineweb-withdrawal-for-woocommerce' ); ?>">
+			<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="lwfw-admin__filter-form">
+				<input type="hidden" name="page" value="lwfw-withdrawals">
+				<div class="lwfw-admin__filter-search">
+					<label for="lwfw-search"><?php esc_html_e( 'Find a statement', 'lineweb-withdrawal-for-woocommerce' ); ?></label>
+					<input type="search" id="lwfw-search" name="search" value="<?php echo esc_attr( $filters['search'] ); ?>" placeholder="<?php esc_attr_e( 'Order, email or receipt reference', 'lineweb-withdrawal-for-woocommerce' ); ?>" maxlength="200">
+				</div>
+				<?php
+				foreach ( array(
+					'date_from' => __( 'From date', 'lineweb-withdrawal-for-woocommerce' ),
+					'date_to'   => __( 'To date', 'lineweb-withdrawal-for-woocommerce' ),
+				) as $key => $label ) :
+					?>
+					<div>
+						<label for="lwfw-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label>
+						<input type="date" id="lwfw-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( $filters[ $key ] ); ?>" aria-describedby="lwfw-date-help">
+					</div>
+				<?php endforeach; ?>
+				<?php foreach ( $statuses as $key => $options ) : ?>
+					<div>
+						<label for="lwfw-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( 'review_status' === $key ? __( 'Review status', 'lineweb-withdrawal-for-woocommerce' ) : __( 'Email status', 'lineweb-withdrawal-for-woocommerce' ) ); ?></label>
+						<select id="lwfw-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $key ); ?>">
+							<?php foreach ( $options as $value => $label ) : ?>
+								<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $filters[ $key ], $value ); ?>><?php echo esc_html( $label ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</div>
+				<?php endforeach; ?>
+				<div class="lwfw-admin__filter-actions">
+					<button type="submit" class="button button-primary"><?php esc_html_e( 'Apply filters', 'lineweb-withdrawal-for-woocommerce' ); ?></button>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=lwfw-withdrawals' ) ); ?>" class="button"><?php esc_html_e( 'Reset', 'lineweb-withdrawal-for-woocommerce' ); ?></a>
+				</div>
+			</form>
+			<p class="description" id="lwfw-date-help"><?php esc_html_e( 'Dates include the entire day and use the local date recorded on each receipt.', 'lineweb-withdrawal-for-woocommerce' ); ?></p>
+		</section>
+		<div class="lwfw-admin__results">
+			<p>
+				<?php
+				/* translators: %s: Number of matching withdrawal statements. */
+				printf( esc_html( _n( '%s statement', '%s statements', $total, 'lineweb-withdrawal-for-woocommerce' ) ), esc_html( number_format_i18n( $total ) ) );
+				?>
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="lwfw_export_records">
+				<?php wp_nonce_field( 'lwfw_export_records', 'lwfw_export_nonce', false ); ?>
+				<?php foreach ( $filters as $key => $value ) : ?>
+					<input type="hidden" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( $value ); ?>">
+				<?php endforeach; ?>
+				<button type="submit" class="button" aria-describedby="lwfw-export-help" <?php disabled( $total > LWFW_Export::MAX_ROWS ); ?>><?php esc_html_e( 'Export matching CSV', 'lineweb-withdrawal-for-woocommerce' ); ?></button>
+			</form>
+		</div>
+		<p class="lwfw-admin__export-help" id="lwfw-export-help"><?php esc_html_e( 'Exports all matching pages, up to 10,000 statements. Contains personal data: store and share it securely. Mailer acceptance does not confirm inbox delivery.', 'lineweb-withdrawal-for-woocommerce' ); ?></p>
 		<?php
 	}
 
@@ -295,8 +382,8 @@ final class LWFW_Admin {
 		$labels = array(
 			'pending' => __( 'Pending', 'lineweb-withdrawal-for-woocommerce' ),
 			'sending' => __( 'Sending', 'lineweb-withdrawal-for-woocommerce' ),
-			'sent'    => __( 'Sent', 'lineweb-withdrawal-for-woocommerce' ),
-			'failed'  => __( 'Delivery retry pending', 'lineweb-withdrawal-for-woocommerce' ),
+			'sent'    => __( 'Accepted by mailer', 'lineweb-withdrawal-for-woocommerce' ),
+			'failed'  => __( 'Failed', 'lineweb-withdrawal-for-woocommerce' ),
 		);
 
 		return isset( $labels[ $status ] ) ? $labels[ $status ] : $status;
@@ -311,7 +398,7 @@ final class LWFW_Admin {
 	private static function review_label( $status ) {
 		return 'reviewed' === $status
 			? __( 'Reviewed', 'lineweb-withdrawal-for-woocommerce' )
-			: __( 'Received', 'lineweb-withdrawal-for-woocommerce' );
+			: __( 'Awaiting review', 'lineweb-withdrawal-for-woocommerce' );
 	}
 
 	/**

@@ -3,10 +3,10 @@
 # This file is distributed under the same license as the Lineweb Withdrawal for WooCommerce package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Lineweb Withdrawal for WooCommerce 1.0.1\n"
+"Project-Id-Version: Lineweb Withdrawal for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: info@lineweb.gr\n"
-"POT-Creation-Date: 2026-07-18 20:55+0300\n"
-"PO-Revision-Date: 2026-07-18 20:00+0300\n"
+"POT-Creation-Date: 2026-09-08 10:18+0300\n"
+"PO-Revision-Date: 2026-09-08 10:30+0300\n"
 "Last-Translator: Andrew Matia <info@lineweb.gr>\n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -14,6 +14,270 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: includes/class-lwfw-activator.php:113
+msgid "Withdraw from a contract"
+msgstr "Υπαναχώρηση από σύμβαση"
+
+#: includes/class-lwfw-admin.php:54 includes/class-lwfw-admin.php:134
+#: includes/class-lwfw-admin.php:144 includes/class-lwfw-privacy.php:33
+#: includes/class-lwfw-privacy.php:55
+msgid "Withdrawal statements"
+msgstr "Δηλώσεις υπαναχώρησης"
+
+#: includes/class-lwfw-admin.php:55
+msgid "Withdrawals"
+msgstr "Υπαναχωρήσεις"
+
+#: includes/class-lwfw-admin.php:69
+msgid "You are not allowed to view withdrawal statements."
+msgstr "Δεν έχετε δικαίωμα προβολής των δηλώσεων υπαναχώρησης."
+
+#: includes/class-lwfw-admin.php:90
+msgid "You are not allowed to update withdrawal statements."
+msgstr "Δεν έχετε δικαίωμα ενημέρωσης των δηλώσεων υπαναχώρησης."
+
+#: includes/class-lwfw-admin.php:97
+msgid "The request could not be verified."
+msgstr "Δεν ήταν δυνατή η επαλήθευση του αιτήματος."
+
+#: includes/class-lwfw-admin.php:135
+msgid ""
+"These are timestamped consumer statements. Review each one using your own "
+"legal and operational process; the plugin does not decide eligibility or "
+"change orders automatically."
+msgstr ""
+"Πρόκειται για χρονοσημασμένες δηλώσεις καταναλωτών. Ελέγξτε καθεμία σύμφωνα "
+"με τη νομική και λειτουργική διαδικασία της επιχείρησής σας. Το πρόσθετο δεν "
+"κρίνει το δικαίωμα υπαναχώρησης και δεν αλλάζει αυτόματα τις παραγγελίες."
+
+#: includes/class-lwfw-admin.php:139
+msgid "Reset filters"
+msgstr "Επαναφορά φίλτρων"
+
+#: includes/class-lwfw-admin.php:149 includes/class-lwfw-admin.php:315
+#: includes/class-lwfw-frontend.php:454 includes/class-lwfw-privacy.php:79
+msgid "Submitted"
+msgstr "Υποβλήθηκε"
+
+#: includes/class-lwfw-admin.php:150
+msgid "Receipt"
+msgstr "Απόδειξη"
+
+#: includes/class-lwfw-admin.php:151
+msgid "Consumer"
+msgstr "Καταναλωτής"
+
+#: includes/class-lwfw-admin.php:152
+msgid "Order / contract"
+msgstr "Παραγγελία / σύμβαση"
+
+#: includes/class-lwfw-admin.php:153
+msgid "Email receipt"
+msgstr "Απόδειξη μέσω email"
+
+#: includes/class-lwfw-admin.php:154
+msgid "Review"
+msgstr "Έλεγχος"
+
+#: includes/class-lwfw-admin.php:159
+msgid "No withdrawal statements match this view."
+msgstr "Δεν βρέθηκαν δηλώσεις υπαναχώρησης με αυτά τα κριτήρια."
+
+#: includes/class-lwfw-admin.php:214
+msgid "All review statuses"
+msgstr "Όλες οι καταστάσεις ελέγχου"
+
+#: includes/class-lwfw-admin.php:215 includes/class-lwfw-admin.php:401
+msgid "Awaiting review"
+msgstr "Αναμονή ελέγχου"
+
+#: includes/class-lwfw-admin.php:216 includes/class-lwfw-admin.php:400
+msgid "Reviewed"
+msgstr "Ελέγχθηκε"
+
+#: includes/class-lwfw-admin.php:219
+msgid "All email statuses"
+msgstr "Όλες οι καταστάσεις email"
+
+#: includes/class-lwfw-admin.php:220 includes/class-lwfw-admin.php:383
+msgid "Pending"
+msgstr "Σε αναμονή"
+
+#: includes/class-lwfw-admin.php:221 includes/class-lwfw-admin.php:384
+msgid "Sending"
+msgstr "Αποστολή σε εξέλιξη"
+
+#: includes/class-lwfw-admin.php:222 includes/class-lwfw-admin.php:385
+msgid "Accepted by mailer"
+msgstr "Αποδεκτό από το σύστημα αποστολής"
+
+#: includes/class-lwfw-admin.php:223 includes/class-lwfw-admin.php:386
+msgid "Failed"
+msgstr "Αποτυχία"
+
+#: includes/class-lwfw-admin.php:227
+msgid "Filter withdrawal statements"
+msgstr "Φίλτρα δηλώσεων υπαναχώρησης"
+
+#: includes/class-lwfw-admin.php:231
+msgid "Find a statement"
+msgstr "Αναζήτηση δήλωσης"
+
+#: includes/class-lwfw-admin.php:232
+msgid "Order, email or receipt reference"
+msgstr "Παραγγελία, email ή αναγνωριστικό απόδειξης"
+
+#: includes/class-lwfw-admin.php:236
+msgid "From date"
+msgstr "Από ημερομηνία"
+
+#: includes/class-lwfw-admin.php:237
+msgid "To date"
+msgstr "Έως ημερομηνία"
+
+#: includes/class-lwfw-admin.php:247 includes/class-lwfw-admin.php:317
+msgid "Review status"
+msgstr "Κατάσταση ελέγχου"
+
+#: includes/class-lwfw-admin.php:247
+msgid "Email status"
+msgstr "Κατάσταση email"
+
+#: includes/class-lwfw-admin.php:256
+msgid "Apply filters"
+msgstr "Εφαρμογή φίλτρων"
+
+#: includes/class-lwfw-admin.php:257
+msgid "Reset"
+msgstr "Επαναφορά"
+
+#: includes/class-lwfw-admin.php:260
+msgid ""
+"Dates include the entire day and use the local date recorded on each receipt."
+msgstr "Οι ημερομηνίες περιλαμβάνουν ολόκληρη την ημέρα, με βάση την τοπική ημερομηνία που καταγράφεται σε κάθε απόδειξη."
+
+#. translators: %s: Number of matching withdrawal statements.
+#: includes/class-lwfw-admin.php:266
+#, php-format
+msgid "%s statement"
+msgid_plural "%s statements"
+msgstr[0] "%s δήλωση"
+msgstr[1] "%s δηλώσεις"
+
+#: includes/class-lwfw-admin.php:275
+msgid "Export matching CSV"
+msgstr "Εξαγωγή αποτελεσμάτων σε CSV"
+
+#: includes/class-lwfw-admin.php:278
+msgid ""
+"Exports all matching pages, up to 10,000 statements. Contains personal data: "
+"store and share it securely. Mailer acceptance does not confirm inbox "
+"delivery."
+msgstr "Εξάγονται όλες οι σελίδες αποτελεσμάτων, έως 10.000 δηλώσεις. Το αρχείο περιέχει προσωπικά δεδομένα: αποθηκεύστε και κοινοποιήστε το με ασφάλεια. Η αποδοχή από το σύστημα αποστολής δεν επιβεβαιώνει την παράδοση στα εισερχόμενα."
+
+#: includes/class-lwfw-admin.php:293
+msgid "All withdrawal statements"
+msgstr "Όλες οι δηλώσεις υπαναχώρησης"
+
+#: includes/class-lwfw-admin.php:295
+msgid "Withdrawal statement not found"
+msgstr "Η δήλωση υπαναχώρησης δεν βρέθηκε"
+
+#: includes/class-lwfw-admin.php:300
+msgid "Withdrawal statement"
+msgstr "Δήλωση υπαναχώρησης"
+
+#: includes/class-lwfw-admin.php:305
+msgid "The statement was marked as reviewed. No order or refund was changed."
+msgstr ""
+"Η δήλωση επισημάνθηκε ως ελεγμένη. Δεν άλλαξε παραγγελία και δεν εκδόθηκε "
+"επιστροφή χρημάτων."
+
+#: includes/class-lwfw-admin.php:310 includes/class-lwfw-frontend.php:446
+#: includes/class-lwfw-privacy.php:59
+msgid "Receipt reference"
+msgstr "Αναγνωριστικό απόδειξης"
+
+#: includes/class-lwfw-admin.php:311 includes/class-lwfw-frontend.php:400
+#: includes/class-lwfw-frontend.php:448 includes/class-lwfw-privacy.php:63
+msgid "Name"
+msgstr "Ονοματεπώνυμο"
+
+#: includes/class-lwfw-admin.php:312 includes/class-lwfw-privacy.php:67
+msgid "Email"
+msgstr "Email"
+
+#: includes/class-lwfw-admin.php:313 includes/class-lwfw-frontend.php:357
+#: includes/class-lwfw-frontend.php:402 includes/class-lwfw-frontend.php:450
+#: includes/class-lwfw-privacy.php:71
+msgid "Order or contract reference"
+msgstr "Αριθμός παραγγελίας ή αναγνωριστικό σύμβασης"
+
+#: includes/class-lwfw-admin.php:314 includes/class-lwfw-frontend.php:406
+#: includes/class-lwfw-frontend.php:452 includes/class-lwfw-privacy.php:75
+msgid "Statement"
+msgstr "Δήλωση"
+
+#: includes/class-lwfw-admin.php:316
+msgid "Email acknowledgement"
+msgstr "Επιβεβαίωση παραλαβής μέσω email"
+
+#: includes/class-lwfw-admin.php:328
+msgid "Mark as reviewed"
+msgstr "Επισήμανση ως ελεγμένη"
+
+#: includes/class-lwfw-admin.php:332
+msgid ""
+"Marking a record as reviewed is an internal workflow aid, not an approval, "
+"rejection, cancellation, or refund."
+msgstr ""
+"Η επισήμανση μιας εγγραφής ως ελεγμένης εξυπηρετεί μόνο την εσωτερική ροή "
+"εργασίας και δεν αποτελεί έγκριση, απόρριψη, ακύρωση ή επιστροφή χρημάτων."
+
+#: includes/class-lwfw-admin.php:371
+msgid "View matched WooCommerce order"
+msgstr "Προβολή αντιστοιχισμένης παραγγελίας WooCommerce"
+
+#: includes/class-lwfw-database.php:150
+msgid ""
+"The withdrawal statement could not be recorded. Please try again or contact "
+"the store."
+msgstr ""
+"Δεν ήταν δυνατή η καταχώριση της δήλωσης υπαναχώρησης. Δοκιμάστε ξανά ή "
+"επικοινωνήστε με το κατάστημα."
+
+#: includes/class-lwfw-database.php:309 includes/class-lwfw-database.php:324
+msgid "The export could not be completed. Please try again."
+msgstr "Δεν ήταν δυνατή η ολοκλήρωση της εξαγωγής. Δοκιμάστε ξανά."
+
+#: includes/class-lwfw-export.php:25
+msgid "You are not allowed to export withdrawal statements."
+msgstr "Δεν έχετε δικαίωμα εξαγωγής των δηλώσεων υπαναχώρησης."
+
+#: includes/class-lwfw-export.php:28
+msgid "Use the export button on the withdrawal screen."
+msgstr "Χρησιμοποιήστε το κουμπί εξαγωγής στην οθόνη υπαναχωρήσεων."
+
+#: includes/class-lwfw-export.php:32
+msgid "The export request expired. Reload the withdrawal screen and try again."
+msgstr "Το αίτημα εξαγωγής έληξε. Ανανεώστε την οθόνη υπαναχωρήσεων και δοκιμάστε ξανά."
+
+#: includes/class-lwfw-export.php:89
+msgid ""
+"More than 10,000 statements match. Narrow the date range or search before "
+"exporting."
+msgstr "Βρέθηκαν περισσότερες από 10.000 δηλώσεις. Περιορίστε το εύρος ημερομηνιών ή την αναζήτηση πριν από την εξαγωγή."
+
+#: includes/class-lwfw-export.php:115
+msgid "The export could not be created. Please try again."
+msgstr "Δεν ήταν δυνατή η δημιουργία του αρχείου εξαγωγής. Δοκιμάστε ξανά."
+
+#: includes/class-lwfw-filters.php:56
+msgid ""
+"Check the search filters. Use valid dates in order and select one of the "
+"available statuses."
+msgstr "Ελέγξτε τα φίλτρα αναζήτησης. Χρησιμοποιήστε έγκυρες ημερομηνίες με σωστή σειρά και επιλέξτε μία από τις διαθέσιμες καταστάσεις."
 
 #: includes/class-lwfw-frontend.php:117 includes/class-lwfw-frontend.php:156
 msgid "Withdraw from contract here"
@@ -92,12 +356,6 @@ msgstr "Ιστότοπος εταιρείας"
 msgid "Full name"
 msgstr "Ονοματεπώνυμο"
 
-#: includes/class-lwfw-frontend.php:357 includes/class-lwfw-frontend.php:402
-#: includes/class-lwfw-frontend.php:450 includes/class-lwfw-privacy.php:71
-#: includes/class-lwfw-admin.php:226
-msgid "Order or contract reference"
-msgstr "Αριθμός παραγγελίας ή αναγνωριστικό σύμβασης"
-
 #: includes/class-lwfw-frontend.php:361
 msgid "Email for the acknowledgement"
 msgstr "Email για την επιβεβαίωση παραλαβής"
@@ -132,19 +390,9 @@ msgstr ""
 "Ελέγξτε τα παρακάτω στοιχεία. Η δήλωση δεν υποβάλλεται πριν πατήσετε το "
 "ξεχωριστό κουμπί επιβεβαίωσης."
 
-#: includes/class-lwfw-frontend.php:400 includes/class-lwfw-frontend.php:448
-#: includes/class-lwfw-privacy.php:63 includes/class-lwfw-admin.php:224
-msgid "Name"
-msgstr "Ονοματεπώνυμο"
-
 #: includes/class-lwfw-frontend.php:404
 msgid "Acknowledgement email"
 msgstr "Email επιβεβαίωσης παραλαβής"
-
-#: includes/class-lwfw-frontend.php:406 includes/class-lwfw-frontend.php:452
-#: includes/class-lwfw-privacy.php:75 includes/class-lwfw-admin.php:227
-msgid "Statement"
-msgstr "Δήλωση"
 
 #: includes/class-lwfw-frontend.php:413
 msgid "Confirm withdrawal"
@@ -173,16 +421,6 @@ msgstr ""
 "Κρατήστε το αναγνωριστικό της απόδειξης και το email επιβεβαίωσης παραλαβής "
 "για το αρχείο σας."
 
-#: includes/class-lwfw-frontend.php:446 includes/class-lwfw-privacy.php:59
-#: includes/class-lwfw-admin.php:223
-msgid "Receipt reference"
-msgstr "Αναγνωριστικό απόδειξης"
-
-#: includes/class-lwfw-frontend.php:454 includes/class-lwfw-privacy.php:79
-#: includes/class-lwfw-admin.php:140 includes/class-lwfw-admin.php:228
-msgid "Submitted"
-msgstr "Υποβλήθηκε"
-
 #: includes/class-lwfw-frontend.php:457
 msgid ""
 "The merchant will separately assess and handle the statement. This receipt "
@@ -201,189 +439,6 @@ msgstr ""
 "Παραλήφθηκε ηλεκτρονική δήλωση υπαναχώρησης. Απόδειξη: %1$s. Υποβλήθηκε: "
 "%2$s (%3$s). Δεν άλλαξε αυτόματα η κατάσταση της παραγγελίας και δεν "
 "εκδόθηκε επιστροφή χρημάτων."
-
-#: includes/class-lwfw-privacy.php:33 includes/class-lwfw-privacy.php:55
-#: includes/class-lwfw-admin.php:53 includes/class-lwfw-admin.php:130
-#: includes/class-lwfw-admin.php:135
-msgid "Withdrawal statements"
-msgstr "Δηλώσεις υπαναχώρησης"
-
-#: includes/class-lwfw-privacy.php:67 includes/class-lwfw-admin.php:225
-msgid "Email"
-msgstr "Email"
-
-#: includes/class-lwfw-privacy.php:103
-msgid ""
-"When a consumer submits an electronic withdrawal statement, the site stores "
-"their name, email address, order or contract reference, statement, receipt "
-"reference, and submission date, time, and timezone. This information is used "
-"to acknowledge and handle the statement and may need to be retained for "
-"consumer-law, accounting, or dispute purposes."
-msgstr ""
-"Όταν ένας καταναλωτής υποβάλλει ηλεκτρονική δήλωση υπαναχώρησης, ο ιστότοπος "
-"αποθηκεύει το ονοματεπώνυμο, τη διεύθυνση email, τον αριθμό παραγγελίας ή το "
-"αναγνωριστικό σύμβασης, τη δήλωση, το αναγνωριστικό απόδειξης, καθώς και την "
-"ημερομηνία, την ώρα και τη ζώνη ώρας υποβολής. Οι πληροφορίες "
-"χρησιμοποιούνται για την επιβεβαίωση παραλαβής και τη διαχείριση της δήλωσης "
-"και ενδέχεται να χρειάζεται να διατηρηθούν για σκοπούς καταναλωτικού "
-"δικαίου, λογιστικής ή επίλυσης διαφορών."
-
-#: includes/class-lwfw-privacy.php:105
-msgid ""
-"The plugin does not store the consumer IP address or browser user agent and "
-"does not send data to Lineweb or another remote service. Store "
-"administrators must define and document an appropriate retention period and "
-"assess erasure requests against applicable legal obligations."
-msgstr ""
-"Το πρόσθετο δεν αποθηκεύει τη διεύθυνση IP ή το αναγνωριστικό προγράμματος "
-"περιήγησης του καταναλωτή και δεν αποστέλλει δεδομένα στη Lineweb ή σε άλλη "
-"απομακρυσμένη υπηρεσία. Οι διαχειριστές του καταστήματος πρέπει να ορίσουν "
-"και να τεκμηριώσουν κατάλληλο χρόνο διατήρησης και να αξιολογούν τα αιτήματα "
-"διαγραφής σύμφωνα με τις εφαρμοστέες νομικές υποχρεώσεις."
-
-#: includes/class-lwfw-privacy.php:109
-msgid "Lineweb Withdrawal for WooCommerce"
-msgstr "Lineweb Withdrawal for WooCommerce"
-
-#: includes/class-lwfw-activator.php:46
-msgid "Withdraw from a contract"
-msgstr "Υπαναχώρηση από σύμβαση"
-
-#: includes/class-lwfw-database.php:150
-msgid ""
-"The withdrawal statement could not be recorded. Please try again or contact "
-"the store."
-msgstr ""
-"Δεν ήταν δυνατή η καταχώριση της δήλωσης υπαναχώρησης. Δοκιμάστε ξανά ή "
-"επικοινωνήστε με το κατάστημα."
-
-#: includes/class-lwfw-plugin.php:65
-msgid ""
-"Lineweb Withdrawal for WooCommerce requires WooCommerce to be installed and "
-"active."
-msgstr ""
-"Το Lineweb Withdrawal for WooCommerce απαιτεί εγκατεστημένο και ενεργό το "
-"WooCommerce."
-
-#: includes/class-lwfw-plugin.php:81
-msgid "View statements"
-msgstr "Προβολή δηλώσεων"
-
-#: includes/class-lwfw-admin.php:54
-msgid "Withdrawals"
-msgstr "Υπαναχωρήσεις"
-
-#: includes/class-lwfw-admin.php:68
-msgid "You are not allowed to view withdrawal statements."
-msgstr "Δεν έχετε δικαίωμα προβολής των δηλώσεων υπαναχώρησης."
-
-#: includes/class-lwfw-admin.php:89
-msgid "You are not allowed to update withdrawal statements."
-msgstr "Δεν έχετε δικαίωμα ενημέρωσης των δηλώσεων υπαναχώρησης."
-
-#: includes/class-lwfw-admin.php:96
-msgid "The request could not be verified."
-msgstr "Δεν ήταν δυνατή η επαλήθευση του αιτήματος."
-
-#: includes/class-lwfw-admin.php:131
-msgid ""
-"These are timestamped consumer statements. Review each one using your own "
-"legal and operational process; the plugin does not decide eligibility or "
-"change orders automatically."
-msgstr ""
-"Πρόκειται για χρονοσημασμένες δηλώσεις καταναλωτών. Ελέγξτε καθεμία σύμφωνα "
-"με τη νομική και λειτουργική διαδικασία της επιχείρησής σας. Το πρόσθετο δεν "
-"κρίνει το δικαίωμα υπαναχώρησης και δεν αλλάζει αυτόματα τις παραγγελίες."
-
-#: includes/class-lwfw-admin.php:141
-msgid "Receipt"
-msgstr "Απόδειξη"
-
-#: includes/class-lwfw-admin.php:142
-msgid "Consumer"
-msgstr "Καταναλωτής"
-
-#: includes/class-lwfw-admin.php:143
-msgid "Order / contract"
-msgstr "Παραγγελία / σύμβαση"
-
-#: includes/class-lwfw-admin.php:144
-msgid "Email receipt"
-msgstr "Απόδειξη μέσω email"
-
-#: includes/class-lwfw-admin.php:145
-msgid "Review"
-msgstr "Έλεγχος"
-
-#: includes/class-lwfw-admin.php:150
-msgid "No withdrawal statements have been received."
-msgstr "Δεν έχουν παραληφθεί δηλώσεις υπαναχώρησης."
-
-#: includes/class-lwfw-admin.php:206
-msgid "All withdrawal statements"
-msgstr "Όλες οι δηλώσεις υπαναχώρησης"
-
-#: includes/class-lwfw-admin.php:208
-msgid "Withdrawal statement not found"
-msgstr "Η δήλωση υπαναχώρησης δεν βρέθηκε"
-
-#: includes/class-lwfw-admin.php:213
-msgid "Withdrawal statement"
-msgstr "Δήλωση υπαναχώρησης"
-
-#: includes/class-lwfw-admin.php:218
-msgid "The statement was marked as reviewed. No order or refund was changed."
-msgstr ""
-"Η δήλωση επισημάνθηκε ως ελεγμένη. Δεν άλλαξε παραγγελία και δεν εκδόθηκε "
-"επιστροφή χρημάτων."
-
-#: includes/class-lwfw-admin.php:229
-msgid "Email acknowledgement"
-msgstr "Επιβεβαίωση παραλαβής μέσω email"
-
-#: includes/class-lwfw-admin.php:230
-msgid "Review status"
-msgstr "Κατάσταση ελέγχου"
-
-#: includes/class-lwfw-admin.php:241
-msgid "Mark as reviewed"
-msgstr "Επισήμανση ως ελεγμένη"
-
-#: includes/class-lwfw-admin.php:245
-msgid ""
-"Marking a record as reviewed is an internal workflow aid, not an approval, "
-"rejection, cancellation, or refund."
-msgstr ""
-"Η επισήμανση μιας εγγραφής ως ελεγμένης εξυπηρετεί μόνο την εσωτερική ροή "
-"εργασίας και δεν αποτελεί έγκριση, απόρριψη, ακύρωση ή επιστροφή χρημάτων."
-
-#: includes/class-lwfw-admin.php:284
-msgid "View matched WooCommerce order"
-msgstr "Προβολή αντιστοιχισμένης παραγγελίας WooCommerce"
-
-#: includes/class-lwfw-admin.php:296
-msgid "Pending"
-msgstr "Σε αναμονή"
-
-#: includes/class-lwfw-admin.php:297
-msgid "Sending"
-msgstr "Αποστολή σε εξέλιξη"
-
-#: includes/class-lwfw-admin.php:298
-msgid "Sent"
-msgstr "Απεστάλη"
-
-#: includes/class-lwfw-admin.php:299
-msgid "Delivery retry pending"
-msgstr "Αναμένεται νέα προσπάθεια αποστολής"
-
-#: includes/class-lwfw-admin.php:313
-msgid "Reviewed"
-msgstr "Ελέγχθηκε"
-
-#: includes/class-lwfw-admin.php:314
-msgid "Received"
-msgstr "Παραλήφθηκε"
 
 #. translators: %s: withdrawal receipt reference.
 #: includes/class-lwfw-mailer.php:39
@@ -448,3 +503,57 @@ msgstr ""
 "έμπορος θα αξιολογήσει ξεχωριστά τη νομική και λειτουργική διαχείρισή της.\n"
 "\n"
 "%7$s"
+
+#: includes/class-lwfw-plugin.php:66
+msgid ""
+"Lineweb Withdrawal for WooCommerce requires WooCommerce to be installed and "
+"active."
+msgstr ""
+"Το Lineweb Withdrawal for WooCommerce απαιτεί εγκατεστημένο και ενεργό το "
+"WooCommerce."
+
+#: includes/class-lwfw-plugin.php:82
+msgid "View statements"
+msgstr "Προβολή δηλώσεων"
+
+#: includes/class-lwfw-privacy.php:103
+msgid ""
+"When a consumer submits an electronic withdrawal statement, the site stores "
+"their name, email address, order or contract reference, statement, receipt "
+"reference, and submission date, time, and timezone. This information is used "
+"to acknowledge and handle the statement and may need to be retained for "
+"consumer-law, accounting, or dispute purposes."
+msgstr ""
+"Όταν ένας καταναλωτής υποβάλλει ηλεκτρονική δήλωση υπαναχώρησης, ο ιστότοπος "
+"αποθηκεύει το ονοματεπώνυμο, τη διεύθυνση email, τον αριθμό παραγγελίας ή το "
+"αναγνωριστικό σύμβασης, τη δήλωση, το αναγνωριστικό απόδειξης, καθώς και την "
+"ημερομηνία, την ώρα και τη ζώνη ώρας υποβολής. Οι πληροφορίες "
+"χρησιμοποιούνται για την επιβεβαίωση παραλαβής και τη διαχείριση της δήλωσης "
+"και ενδέχεται να χρειάζεται να διατηρηθούν για σκοπούς καταναλωτικού "
+"δικαίου, λογιστικής ή επίλυσης διαφορών."
+
+#: includes/class-lwfw-privacy.php:105
+msgid ""
+"The plugin does not store the consumer IP address or browser user agent and "
+"does not send data to Lineweb or another remote service. Store "
+"administrators must define and document an appropriate retention period and "
+"assess erasure requests against applicable legal obligations."
+msgstr ""
+"Το πρόσθετο δεν αποθηκεύει τη διεύθυνση IP ή το αναγνωριστικό προγράμματος "
+"περιήγησης του καταναλωτή και δεν αποστέλλει δεδομένα στη Lineweb ή σε άλλη "
+"απομακρυσμένη υπηρεσία. Οι διαχειριστές του καταστήματος πρέπει να ορίσουν "
+"και να τεκμηριώσουν κατάλληλο χρόνο διατήρησης και να αξιολογούν τα αιτήματα "
+"διαγραφής σύμφωνα με τις εφαρμοστέες νομικές υποχρεώσεις."
+
+#: includes/class-lwfw-privacy.php:109
+msgid "Lineweb Withdrawal for WooCommerce"
+msgstr "Lineweb Withdrawal for WooCommerce"
+
+#~ msgid "Sent"
+#~ msgstr "Απεστάλη"
+
+#~ msgid "Delivery retry pending"
+#~ msgstr "Αναμένεται νέα προσπάθεια αποστολής"
+
+#~ msgid "Received"
+#~ msgstr "Παραλήφθηκε"

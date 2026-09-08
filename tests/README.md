@@ -2,6 +2,10 @@
 
 ## Automated release regressions
 
+Use Node.js 22 (as in CI) or a compatible Node.js 24 runtime. Playground 3.1.45's native dependency does not support every newer Node major.
+
+Merchant regressions additionally cover combined filters, recorded-local-day boundaries, literal SQL wildcards, malformed input, filter-preserving pagination, CSV quoting/UTF-8/formula prefixes, continuation batches, database failure and export access controls. They use synthetic records and remove them before the public workflow tests.
+
 Run `./tools/test-runtime.sh` from the repository root. It builds the exact staged package and starts a disposable WordPress 7.1 site using Playground CLI 3.1.45, PHP 8.3 and stable WooCommerce. No existing database or production site is used.
 
 The tests cover the canonical shortcode, clean activation, public form rendering, managed-page upgrades, escaped examples, editor markup and backslashes, draft preservation, unrelated pages, reactivation, missing targets, idempotency, failed-write retries and a fresh WordPress request completing the migration. Separate requests exercise nonce rejection, preparation, confirmation, signed receipts, duplicate protection and an unchanged order status. Mail is intercepted at `pre_wp_mail`; no messages are delivered. English fallback and the Greek catalogue loaded from WordPress's language-pack directory are checked. Runtime versions and results are written under `.release/test-results/`. The same suite runs in GitHub Actions.

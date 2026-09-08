@@ -246,18 +246,23 @@ final class LWFW_Database {
 	/**
 	 * Get a page of records for the merchant screen.
 	 *
-	 * @param int $page     Page number.
-	 * @param int $per_page Rows per page.
+	 * @param int   $page     Page number.
+	 * @param int   $per_page Rows per page.
+	 * @param array $filters Merchant filters.
 	 * @return array<int, array<string, mixed>>
 	 */
-	public static function get_page( $page, $per_page ) {
+	public static function get_page( $page, $per_page, array $filters = array() ) {
 		global $wpdb;
 
 		$table_name = self::table_name();
+		$where      = self::filter_where( $filters );
+		$per_page   = min( 500, max( 1, (int) $per_page ) );
 		$offset     = max( 0, ( $page - 1 ) * $per_page );
-		$rows       = $wpdb->get_results(
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- filter_where uses fixed clauses and wpdb::prepare for every value, including escaped LIKE patterns.
+		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT * FROM %i ORDER BY submitted_at_gmt DESC, id DESC LIMIT %d OFFSET %d',
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- filter_where returns only fixed clauses and individually prepared values.
+				"SELECT * FROM %i WHERE {$where} ORDER BY submitted_at_gmt DESC, id DESC LIMIT %d OFFSET %d",
 				$table_name,
 				$per_page,
 				$offset
@@ -269,16 +274,91 @@ final class LWFW_Database {
 	}
 
 	/**
-	 * Count all records.
+	 * Count matching records.
 	 *
+	 * @param array $filters Merchant filters.
 	 * @return int
 	 */
-	public static function count() {
+	public static function count( array $filters = array() ) {
 		global $wpdb;
 
 		$table_name = self::table_name();
+		$where      = self::filter_where( $filters );
 
-		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $table_name ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- filter_where returns only fixed clauses and individually prepared values.
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE {$where}", $table_name ) );
+	}
+
+	/**
+	 * Read one bounded, keyset-paginated export batch, excluding later inserts.
+	 *
+	 * @param array $filters Merchant filters.
+	 * @param int   $after   Last exported ID.
+	 * @param int   $through Highest ID at export start.
+	 * @return array|WP_Error
+	 */
+	public static function get_export_batch( array $filters, $after, $through ) {
+		global $wpdb;
+
+		$where = self::filter_where( $filters );
+		// phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- filter_where uses fixed clauses and wpdb::prepare for every value, including escaped LIKE patterns.
+		$rows = $wpdb->get_results(
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- filter_where returns only fixed clauses and individually prepared values.
+			$wpdb->prepare( "SELECT * FROM %i WHERE {$where} AND id > %d AND id <= %d ORDER BY id ASC LIMIT 250", self::table_name(), $after, $through ),
+			ARRAY_A
+		);
+		if ( $wpdb->last_error ) {
+			return new WP_Error( 'lwfw_export_query', __( 'The export could not be completed. Please try again.', 'lineweb-withdrawal-for-woocommerce' ) );
+		}
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
+	 * Read the export high-water mark.
+	 *
+	 * @return int|WP_Error
+	 */
+	public static function export_last_id() {
+		global $wpdb;
+
+		$id = $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(id) FROM %i', self::table_name() ) );
+		if ( $wpdb->last_error ) {
+			return new WP_Error( 'lwfw_export_query', __( 'The export could not be completed. Please try again.', 'lineweb-withdrawal-for-woocommerce' ) );
+		}
+		return (int) $id;
+	}
+
+	/**
+	 * Compose only fixed SQL clauses with prepared values; invalid filters fail closed.
+	 *
+	 * @param array $input Merchant filters.
+	 * @return string
+	 */
+	private static function filter_where( array $input ) {
+		global $wpdb;
+
+		$filters = LWFW_Filters::parse( $input );
+		if ( is_wp_error( $filters ) ) {
+			return '1 = 0';
+		}
+		$clauses = array( '1 = 1' );
+		if ( '' !== $filters['search'] ) {
+			$like      = '%' . $wpdb->esc_like( $filters['search'] ) . '%';
+			$clauses[] = $wpdb->prepare( '(reference LIKE %s OR order_reference LIKE %s OR consumer_email LIKE %s)', $like, $like, $like );
+		}
+		if ( $filters['date_from'] ) {
+			$clauses[] = $wpdb->prepare( 'submitted_at_local >= %s', $filters['date_from'] . ' 00:00:00' );
+		}
+		if ( $filters['date_to'] ) {
+			$clauses[] = $wpdb->prepare( 'submitted_at_local <= %s', $filters['date_to'] . ' 23:59:59' );
+		}
+		if ( $filters['review_status'] ) {
+			$clauses[] = $wpdb->prepare( 'review_status = %s', $filters['review_status'] );
+		}
+		if ( $filters['email_status'] ) {
+			$clauses[] = $wpdb->prepare( 'acknowledgement_status = %s', $filters['email_status'] );
+		}
+		return implode( ' AND ', $clauses );
 	}
 
 	/**

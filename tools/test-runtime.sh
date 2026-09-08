@@ -5,6 +5,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
 ./tools/build-release.sh
 mkdir -p .release/test-results
+rm -f .release/test-results/*.json .release/test-results/*.txt
 
 npx --yes @wp-playground/cli@3.1.45 run-blueprint \
 	--wp=7.1 \

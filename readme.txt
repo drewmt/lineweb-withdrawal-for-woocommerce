@@ -4,7 +4,7 @@ Tags: woocommerce, withdrawal, consumer rights, ecommerce, greece
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,8 @@ Lineweb Withdrawal for WooCommerce gives a store a focused electronic withdrawal
 * a public form asking only for name, order or contract reference, and acknowledgement email;
 * a separate review step and clear confirmation action;
 * a timestamped receipt shown to the consumer and sent by email;
-* a merchant record screen under WooCommerce;
+* a merchant record screen under WooCommerce with search, date and workflow-status filters;
+* a permission-protected CSV export of matching records across all pages;
 * safe WooCommerce order matching, an internal order note, and HPOS support;
 * WordPress personal-data export integration;
 * no telemetry, remote service, advertising, Pro upsell, or persistent IP/browser logging.
@@ -42,6 +43,14 @@ Developed by Andrew Matia and Lineweb: https://www.lineweb.gr/
 The page can be added to the site menu or footer as an additional permanent link. Do not place it behind authentication.
 
 == Frequently Asked Questions ==
+
+= How do merchant filters and CSV exports work? =
+
+In WooCommerce > Withdrawals, search by order, email or receipt reference and filter by dates, review status or email status. Dates include the entire local day recorded on each receipt. Apply the filters before selecting Export matching CSV.
+
+The export includes all matching pages, up to 10,000 records; narrow the dates for larger archives. Only users with the manage_woocommerce capability can export. CSV files contain personal data, so keep them private and follow your retention policy. Signed receipt links and full statement bodies are not exported. Formula-like values are text-prefixed, but spreadsheet edits and re-saving can change that protection.
+
+Exports do not change records or orders. Records added after the export starts are excluded; workflow statuses can reflect updates during generation. This is a management extract, not a transactional audit snapshot. An email marked sent means the mailer accepted it, not proof of inbox delivery.
 
 = How are translations provided? =
 
@@ -84,10 +93,17 @@ Receipt records are preserved by default. A site owner who has independently dec
 1. Public electronic withdrawal form, available without a customer account.
 2. Separate review and confirmation step before the statement is submitted.
 3. Timestamped receipt shown after a successful statement.
-4. Merchant statement queue in WooCommerce administration.
+4. Merchant search, date and status filters, with a matching CSV export.
 5. Statement detail with the matched order and review-only workflow.
+6. Mobile merchant search and export controls.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added merchant search, local-date filters and review/email status filters.
+* Added a responsive filter toolbar with matching counts and filter-preserving pagination.
+* Added protected CSV exports of all matching pages, with bounded batches, a 10,000-record limit and spreadsheet text handling.
+* Added WordPress regression tests for filters, CSV exports and access control.
 
 = 1.0.2 =
 * Standardized the public shortcode as `[lwfw_withdrawal_form]` and safely upgraded the managed withdrawal page.
@@ -105,6 +121,9 @@ Receipt records are preserved by default. A site owner who has independently dec
 * Merchant receipt records, safe order matching, HPOS support, privacy export, and bounded email retries.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds merchant search, filters and CSV exports. Existing receipts, public forms and order statuses remain unchanged.
 
 = 1.0.2 =
 The managed withdrawal page is upgraded automatically. Replace any manually embedded `[lineweb_withdrawal_form]` shortcodes elsewhere with `[lwfw_withdrawal_form]`. Translations are now provided through WordPress.org language packs.
